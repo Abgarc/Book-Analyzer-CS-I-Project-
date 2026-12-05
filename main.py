@@ -12,17 +12,16 @@ Modules and Libraries:
 """
 
 """
-Author: Abel Garcia Jr.
-GitHub Link: https://github.com/your-username/your-repo
+Author: Abel Garcia Jr
+GitHub Link: https://github.com/Abgarc/Book-Analyzer-CS-I-Project-
 Project: Book Analyzer (CS I Project)
-Extra credit: I implemented a new feature: if choice == '6', then the new feature will be executed, that being a small program that allows you to search for the frequency of a word. 
-
+Extra credit: I implemented a new feature: if choice == '6', then the new feature will be executed, that being a small program that allows you to search for the frequency of a word.
 """
 
+import os
 import requests
 import re
 from collections import Counter
-
 
 # -----------------------------
 # INITIAL DATA
@@ -35,18 +34,23 @@ my_library = {
 }
 
 # TODO 3: Read stop words from a file instead; this file "EN-Stopwords" contains thousands stop words(2 points)
-STOP_WORDS = {
-    "the", "and", "to", "of", "in", "i",
-    "a", "it", "that", "was"
-}
-try: 
-    with open("EN-Stopwords", "r", encoding="utf-8") as f:
-        for line in f: 
+STOP_WORDS = set()
+stopwords_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "EN-Stopwords.txt")
+
+try:
+    with open(stopwords_path, "r", encoding="utf-8") as f:
+        for line in f:
             word = line.strip().lower()
             if word:
                 STOP_WORDS.add(word)
 except FileNotFoundError:
-    pass
+    # Fallback set only if the file is missing
+    STOP_WORDS = {
+        "the", "and", "to", "of", "in", "i",
+        "a", "it", "that", "was"
+    }
+
+
 
 # -----------------------------
 # FETCH BOOK
